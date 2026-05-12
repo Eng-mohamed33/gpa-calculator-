@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GPA Calculator</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <div class="logo-block">
+            <h1>GPA<span>.</span>CALC</h1>
+            <p>ACADEMIC PERFORMANCE TRACKER</p>
+        </div>
+        <div class="cgpa-badge">
+            <span class="big" id="headerCGPA">—</span>
+            CUMULATIVE GPA
+        </div>
+    </header>
+
+    <!-- Input Section -->
+    <div class="input-section">
+        <div class="section-label">// Add Course</div>
+        <div class="input-row">
+            <div class="field-group">
+                <label>CREDITS</label>
+                <input type="number" id="credits" placeholder="3" min="1" max="6">
+            </div>
+            <div class="field-group">
+                <label>GRADE</label>
+                <select id="grade">
+                    <option value="4.0">A</option>
+                    <option value="3.7">A-</option>
+                    <option value="3.3">B+</option>
+                    <option value="3.0">B</option>
+                    <option value="2.8">B-</option>
+                    <option value="2.6">C+</option>
+                    <option value="2.4">C</option>
+                    <option value="2.2">C-</option>
+                    <option value="2.0">D+</option>
+                    <option value="1.5">D</option>
+                    <option value="1.0">D-</option>
+                    <option value="0.0">F</option>
+                </select>
+            </div>
+            <button class="btn btn-add" onclick="addCourse()">+ ADD</button>
+        </div>
+        <div class="action-row">
+            <button class="btn btn-calc" onclick="calculateCurrent()">CALCULATE GPA</button>
+            <button class="btn btn-term" onclick="finalizeTerm()">SAVE TERM →</button>
+        </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-bar" id="statsBar">
+        <div class="stat-card">
+            <div class="stat-label">TERM GPA</div>
+            <div class="stat-value" id="termGpaVal">—</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">TERM POINTS</div>
+            <div class="stat-value" id="termPointsVal">—</div>
+        </div>
+        <div class="stat-card accent-card">
+            <div class="stat-label">CGPA</div>
+            <div class="stat-value" id="cgpaVal">—</div>
+        </div>
+    </div>
+
+    <!-- GPA Progress Bar -->
+    <div class="gpa-track" id="gpaTrack" style="display:none;">
+        <div class="gpa-track-label">
+            <span>GPA PROGRESS</span>
+            <span id="gpaPercent">0%</span>
+        </div>
+        <div class="gpa-track-bar">
+            <div class="gpa-track-fill" id="gpaFill"></div>
+        </div>
+    </div>
+
+    <!-- Current Term Table -->
+    <div class="table-wrapper">
+        <div class="table-header-row">
+            <span>#</span>
+            <span>CREDITS</span>
+            <span>GRADE</span>
+            <span>POINTS</span>
+            <span>STATUS</span>
+            <span></span>
+        </div>
+        <div id="tableBody">
+            <div class="empty-state">NO COURSES ADDED YET</div>
+        </div>
+    </div>
+
+    <!-- History -->
+    <div class="history-section" id="historySection" style="display:none;">
+        <div class="history-title">// Previous Terms</div>
+        <div id="historyArea"></div>
+    </div>
+
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
